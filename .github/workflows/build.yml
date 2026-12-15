@@ -44,9 +44,8 @@ jobs:
         with:
           node-version: '24'
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@11
+      - run: npm install -g npm@latest
       - name: Verify tag matches package version
         run: |
           node -e 'if (process.env.GITHUB_REF_NAME !== "v" + require("./package.json").version) process.exit(1)'
-      - run: npm install -g npm@latest
       - run: npm stage publish --access public
